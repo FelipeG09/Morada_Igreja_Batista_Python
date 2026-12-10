@@ -1,0 +1,14 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR" class="antialiased">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pré-visualização</title>
+  <link rel="stylesheet" href="{% static 'css/morada.css' %}">
+  <style>.animate-entrada { animation: none; }</style>
+</head>
+<body class="bg-morada-bg font-sans text-morada-text">
+  <div id="previa-raiz" class="flow-root">{% block previa %}{% endblock %}</div>
+</body>
+</html>

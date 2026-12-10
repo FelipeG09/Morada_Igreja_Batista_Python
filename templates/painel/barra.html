@@ -1,0 +1,13 @@
+{% load morada %}
+<nav aria-label="Navegação do painel administrativo" class="flex flex-col gap-6">
+  {% ativo "/admin" as geral %}
+  <a href="/admin" {% if geral %}aria-current="page"{% endif %} class="flex min-h-[44px] items-center rounded-control px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold {% if geral %}bg-morada-gold/10 text-morada-gold{% else %}text-morada-muted hover:bg-morada-text/5 hover:text-morada-text{% endif %}">Visão geral</a>
+  {% for grupo, itens in menu_painel %}
+    <div class="flex flex-col gap-1">
+      <span class="px-3 text-xs font-semibold uppercase tracking-[0.14em] text-morada-muted">{{ grupo }}</span>
+      {% for rotulo, href, descricao in itens %}{% ativo href as atual %}
+        <a href="{{ href }}" {% if atual %}aria-current="page"{% endif %} class="flex min-h-[44px] items-center rounded-control px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold {% if atual %}bg-morada-gold/10 text-morada-gold{% else %}text-morada-muted hover:bg-morada-text/5 hover:text-morada-text{% endif %}">{{ rotulo }}</a>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</nav>

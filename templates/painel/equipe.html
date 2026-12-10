@@ -1,0 +1,48 @@
+{% extends "painel/base.html" %}
+{% load morada %}
+{% block painel %}
+<div class="flex flex-col gap-8">
+  {% include "painel/titulo.html" with titulo="Equipe" subtitulo="Liderança exibida na página pública Sobre." %}
+  <div class="flex flex-col gap-4 rounded-card border border-morada-border bg-morada-surface p-5 shadow-sm lg:flex-row lg:items-start lg:gap-6">
+    <form id="formulario-admin" method="post" action="/admin/{{ secao }}" enctype="multipart/form-data" class="scroll-mt-24 flex flex-col gap-4 lg:w-[380px] lg:shrink-0" data-enviando="Salvando...">
+      {% csrf_token %}{% if item %}<input type="hidden" name="id" value="{{ item.id }}">{% endif %}
+      <h2 class="font-display text-lg font-semibold text-morada-text">{% if item %}Editar membro{% else %}Novo membro{% endif %}</h2>
+      <div class="flex flex-col gap-1"><label for="nome" class="text-sm font-medium text-morada-text">Nome</label>
+        <input id="nome" name="nome" type="text" required maxlength="200" value="{{ v.nome }}" class="{% campo %}"></div>
+      <div class="flex flex-col gap-1"><label for="cargo" class="text-sm font-medium text-morada-text">Cargo</label>
+        <input id="cargo" name="cargo" type="text" required maxlength="200" placeholder="Ex: Pastor titular" value="{{ v.cargo }}" class="{% campo %}"></div>
+      <div class="flex flex-col gap-1"><label for="bio" class="text-sm font-medium text-morada-text">Biografia curta</label>
+        <textarea id="bio" name="bio" rows="3" class="{% area %}">{{ v.bio }}</textarea></div>
+      {% if item.foto %}{% include "painel/campo_imagem.html" with rotulo="Foto" nome="foto" id="foto" url=item.foto.url dimensao="600×600px (quadrada), rosto centralizado" ajuda="Deixe em branco para exibir as iniciais do nome no lugar da foto." %}
+      {% else %}{% include "painel/campo_imagem.html" with rotulo="Foto" nome="foto" id="foto" url="" dimensao="600×600px (quadrada), rosto centralizado" ajuda="Deixe em branco para exibir as iniciais do nome no lugar da foto." %}{% endif %}
+      <div class="flex flex-col gap-1"><label for="ordem" class="text-sm font-medium text-morada-text">Ordem de exibição</label>
+        <input id="ordem" name="ordem" type="number" inputmode="numeric" value="{{ v.ordem }}" class="{% campo %}"></div>
+      {% include "painel/mensagens.html" %}
+      {% include "painel/botoes.html" with criar="Adicionar membro" %}
+    </form>
+    <div class="flex-1">{% include "painel/previa.html" with tipo="membro" rota="seusite.com/sobre" formulario="formulario-admin" %}</div>
+  </div>
+  <div class="flex flex-col gap-3">
+    <h2 class="font-display text-lg font-semibold text-morada-text">Equipe cadastrada</h2>
+    {% if not itens %}{% include "partes/vazio.html" with titulo="Nenhum membro cadastrado ainda" %}{% else %}
+    <div role="region" aria-label="Tabela. Role para o lado para ver todas as colunas." tabindex="0" class="rounded-card border border-morada-border bg-morada-surface overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold">
+      <table class="w-full min-w-[560px] text-left text-sm tabular-nums">
+        <thead class="border-b border-morada-border text-morada-muted"><tr>
+          <th scope="col" class="px-4 py-3 font-medium">Nome</th><th scope="col" class="px-4 py-3 font-medium">Cargo</th><th scope="col" class="px-4 py-3 font-medium">Ordem</th><th scope="col" class="px-4 py-3 font-medium">Ações</th>
+        </tr></thead>
+        <tbody>
+          {% for r in itens %}
+          <tr class="border-b border-morada-border/60 transition-colors last:border-0 {% if item.id == r.id %}bg-morada-gold/10{% else %}hover:bg-morada-surface-2/40{% endif %}">
+            <td class="px-4 py-3 text-morada-text">{{ r.nome }}</td>
+            <td class="px-4 py-3 text-morada-muted">{{ r.cargo }}</td>
+            <td class="px-4 py-3 text-morada-muted">{{ r.ordem }}</td>
+            <td class="px-4 py-3">{% with pergunta="Excluir "|add:r.nome|add:"?" %}{% if item.id == r.id %}{% include "painel/acoes.html" with registro=r nome=r.nome editando=True %}{% else %}{% include "painel/acoes.html" with registro=r nome=r.nome %}{% endif %}{% endwith %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

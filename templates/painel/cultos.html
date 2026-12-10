@@ -1,0 +1,41 @@
+{% extends "painel/base.html" %}
+{% load morada %}
+{% block painel %}
+<div class="flex flex-col gap-8">
+  {% include "painel/titulo.html" with titulo="Cultos" subtitulo="Cadastre os cultos e adicione o link do YouTube quando a transmissão ou gravação estiver disponível." %}
+  <form id="formulario-admin" method="post" action="/admin/{{ secao }}" class="scroll-mt-24 flex flex-col gap-4 rounded-card border border-morada-border bg-morada-surface p-4 sm:max-w-md" data-enviando="Salvando...">
+    {% csrf_token %}{% if item %}<input type="hidden" name="id" value="{{ item.id }}">{% endif %}
+    <h2 class="font-display text-lg font-semibold text-morada-text">{% if item %}Editar culto{% else %}Novo culto{% endif %}</h2>
+    <div class="flex flex-col gap-1"><label for="titulo" class="text-sm font-medium text-morada-text">Título</label>
+      <input id="titulo" name="titulo" type="text" required maxlength="200" value="{{ v.titulo }}" class="{% campo %}"></div>
+    <div class="flex flex-col gap-1"><label for="data_hora" class="text-sm font-medium text-morada-text">Data e hora</label>
+      <input id="data_hora" name="data_hora" type="datetime-local" required value="{{ v.data_hora }}" class="{% campo %}"></div>
+    <div class="flex flex-col gap-1"><label for="link_youtube" class="text-sm font-medium text-morada-text">Link do YouTube (opcional)</label>
+      <input id="link_youtube" name="link_youtube" type="url" maxlength="500" placeholder="https://youtube.com/..." value="{{ v.link_youtube }}" class="{% campo %}"></div>
+    {% include "painel/mensagens.html" %}
+    {% include "painel/botoes.html" with criar="Criar culto" %}
+  </form>
+  <div class="flex flex-col gap-3">
+    <h2 class="font-display text-lg font-semibold text-morada-text">Cultos cadastrados</h2>
+    {% if not itens %}{% include "partes/vazio.html" with titulo="Nenhum culto cadastrado ainda" %}{% else %}
+    <div role="region" aria-label="Tabela. Role para o lado para ver todas as colunas." tabindex="0" class="rounded-card border border-morada-border bg-morada-surface overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold">
+      <table class="w-full min-w-[560px] text-left text-sm tabular-nums">
+        <thead class="border-b border-morada-border text-morada-muted"><tr>
+          <th scope="col" class="px-4 py-3 font-medium">Título</th><th scope="col" class="px-4 py-3 font-medium">Data e hora</th><th scope="col" class="px-4 py-3 font-medium">YouTube</th><th scope="col" class="px-4 py-3 font-medium">Ações</th>
+        </tr></thead>
+        <tbody>
+          {% for r in itens %}
+          <tr class="border-b border-morada-border/60 transition-colors last:border-0 {% if item.id == r.id %}bg-morada-gold/10{% else %}hover:bg-morada-surface-2/40{% endif %}">
+            <td class="px-4 py-3 text-morada-text">{{ r.titulo }}</td>
+            <td class="px-4 py-3 text-morada-muted">{{ r.data_hora|data_hora_curta }}</td>
+            <td class="px-4 py-3 text-morada-muted">{% if r.link_youtube %}Sim{% else %}Não informado{% endif %}</td>
+            <td class="px-4 py-3">{% with pergunta="Excluir o culto "|add:r.titulo|add:"?" %}{% if item.id == r.id %}{% include "painel/acoes.html" with registro=r nome=r.titulo editando=True %}{% else %}{% include "painel/acoes.html" with registro=r nome=r.titulo %}{% endif %}{% endwith %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

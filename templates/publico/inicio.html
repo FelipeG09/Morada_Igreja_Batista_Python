@@ -1,0 +1,73 @@
+{% extends "base_publico.html" %}
+{% load morada %}
+{% block conteudo %}
+<div class="flex flex-col">
+  {% if pagina.banner %}{% include "partes/hero_inicio.html" with banner=pagina.banner.url %}{% else %}{% include "partes/hero_inicio.html" with banner="" %}{% endif %}
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto w-full max-w-2xl px-5 sm:px-8">
+      <p class="text-base leading-relaxed text-morada-muted sm:text-lg">{{ pagina.texto|default:igreja.texto_padrao }}</p>
+    </div>
+  </section>
+
+  <div class="relative border-y border-morada-dark-border bg-morada-dark">
+    <div class="overflow-hidden py-3" aria-hidden="true">
+      <div class="flex w-max animate-marquee gap-10" id="faixa" data-pausado="false">
+        {% for item in faixa %}<span class="flex shrink-0 items-center gap-3 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.12em] text-morada-dark-text">{{ item }}<span class="text-morada-brand">&#10022;</span></span>{% endfor %}
+        {% for item in faixa %}<span class="flex shrink-0 items-center gap-3 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.12em] text-morada-dark-text">{{ item }}<span class="text-morada-brand">&#10022;</span></span>{% endfor %}
+      </div>
+    </div>
+    <button type="button" data-pausar="faixa" aria-pressed="false" aria-label="Pausar faixa de avisos" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center bg-morada-dark text-morada-dark-muted transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-morada-brand motion-reduce:hidden">
+      <span data-icone="pausa">{% icone "pausa" "h-4 w-4" %}</span><span data-icone="tocar" hidden>{% icone "tocar" "h-4 w-4" %}</span>
+    </button>
+  </div>
+
+  <section class="border-t border-morada-border bg-morada-surface py-14 sm:py-16">
+    <div data-revelar>
+      <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+        <div class="flex flex-col gap-4">
+          <h2 class="font-display text-xl font-bold text-morada-text sm:text-2xl">Próximo culto</h2>
+          {% if proximo_culto %}
+            <div class="rounded-card border border-morada-border bg-morada-surface flex flex-col gap-2 p-5">
+              <h3 class="font-display text-lg font-semibold text-morada-text">{{ proximo_culto.titulo }}</h3>
+              <p class="text-base text-morada-muted">{{ proximo_culto.data_hora|culto_proximo }}</p>
+              <div class="pt-2"><a href="/cultos" class="{% botao 'primary' %}">Ver todos os cultos</a></div>
+            </div>
+          {% else %}
+            {% include "partes/vazio.html" with titulo="Nenhum culto agendado no momento" descricao="Confira nossa programação para as últimas transmissões." %}
+          {% endif %}
+        </div>
+        <div class="flex flex-col gap-4">
+          <h2 class="font-display text-xl font-bold text-morada-text sm:text-2xl">Próximos eventos</h2>
+          {% if eventos %}
+            <ul class="flex flex-col gap-3">
+              {% for evento in eventos %}
+              <li><a href="/eventos/{{ evento.id }}">
+                <div class="rounded-card border border-morada-border bg-morada-surface flex items-center justify-between gap-3 p-4 transition-[border-color,box-shadow] duration-200 hover:border-morada-gold hover:shadow-md">
+                  <div>
+                    <p class="font-medium text-morada-text">{{ evento.titulo }}</p>
+                    {% if evento.data or evento.horario %}<p class="text-sm text-morada-gold">{{ evento.data|evento_curta }}{% if evento.data and evento.horario %} às {% endif %}{{ evento.horario }}</p>{% endif %}
+                  </div>
+                  {% icone "seta" "h-5 w-5 shrink-0 text-morada-muted" %}
+                </div>
+              </a></li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            {% include "partes/vazio.html" with titulo="Nenhum evento no momento" descricao="Fique de olho, em breve teremos novidades." %}
+          {% endif %}
+          <a href="/eventos" class="{% botao 'ghost' 'self-start px-0' %}">Ver todos os eventos {% icone "seta" "h-4 w-4" %}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-morada-border py-14 sm:py-16">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 flex flex-col items-center gap-4 text-center">
+      <h2 class="font-display text-2xl font-bold text-morada-text sm:text-3xl">Você é muito bem-vindo aqui</h2>
+      <p class="max-w-xl text-base leading-relaxed text-morada-muted">Não importa em que momento da vida ou da fé você esteja: nossa porta está aberta. Entre em contato ou apareça em um dos nossos cultos.</p>
+      <a href="/contato" class="{% botao 'primary' %}">Fale conosco</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

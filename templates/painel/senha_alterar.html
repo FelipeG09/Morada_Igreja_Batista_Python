@@ -1,0 +1,16 @@
+{% extends "painel/base.html" %}
+{% load morada %}
+{% block painel %}
+<div class="flex flex-col gap-8">
+  {% include "painel/titulo.html" with titulo="Alterar senha" subtitulo="Troque a senha da sua conta do painel." %}
+  <form method="post" class="flex flex-col gap-4 rounded-card border border-morada-border bg-morada-surface p-4 sm:max-w-md" data-enviando="Salvando...">
+    {% csrf_token %}
+    {% include "painel/senha.html" with id="id_old_password" nome="old_password" rotulo="Senha atual" auto="current-password" %}
+    {% include "painel/senha.html" with id="id_new_password1" nome="new_password1" rotulo="Nova senha" auto="new-password" %}
+    {% include "painel/senha.html" with id="id_new_password2" nome="new_password2" rotulo="Repita a nova senha" auto="new-password" %}
+    {% for campo, erros in form.errors.items %}{% for e in erros %}{% include "partes/erro.html" with texto=e %}{% endfor %}{% endfor %}
+    {% for m in messages %}{% include "partes/sucesso.html" with texto=m %}{% endfor %}
+    <button type="submit" class="{% botao 'primary' 'self-start' %}">Salvar senha</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% load static %}<span class="inline-flex items-center gap-2">
+  <img src="{% static 'img/logo-morada.png' %}" alt="Morada Igreja Batista" width="{{ tamanho }}" height="{{ tamanho }}" style="width: {{ tamanho }}px; height: auto">
+  {% if not sem_texto %}<span class="font-display text-lg font-bold leading-tight tracking-wide text-morada-text">Morada Igreja Batista</span>{% endif %}
+</span>

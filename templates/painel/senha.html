@@ -1,0 +1,10 @@
+{% load morada %}
+<div class="flex flex-col gap-1">
+  <label for="{{ id }}" class="text-sm font-medium text-morada-text">{{ rotulo }}</label>
+  <div class="relative flex flex-col">
+    <input id="{{ id }}" name="{{ nome }}" type="password" required autocomplete="{{ auto }}" class="{% campo 'pr-12' %}">
+    <button type="button" data-mostrar-senha="{{ id }}" aria-pressed="false" aria-label="Mostrar senha" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-control text-morada-muted hover:text-morada-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-morada-gold">
+      <span data-olho>{% icone "olho" %}</span><span data-olho-fechado hidden>{% icone "olho-fechado" %}</span>
+    </button>
+  </div>
+</div>

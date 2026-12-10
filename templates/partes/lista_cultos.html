@@ -1,0 +1,22 @@
+{% load morada %}
+<div class="flex flex-col gap-8">
+  {% for dia, itens in grupos %}
+  <div class="flex flex-col gap-3">
+    <h4 class="text-sm font-semibold uppercase tracking-wide text-morada-gold">{{ dia }}</h4>
+    <ul class="flex flex-col gap-3">
+      {% for culto in itens %}
+      <li><div class="rounded-card border border-morada-border bg-morada-surface flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-base font-medium text-morada-text">{{ culto.titulo }}</p>
+          <p class="text-sm text-morada-muted">{{ culto.data_hora|culto_hora }}</p>
+        </div>
+        {% with link=culto.link_youtube|url_segura %}
+          {% if link %}<a href="{{ link }}" target="_blank" rel="noopener noreferrer" class="{% botao 'primary' %}">{% if futuro %}Assista ao vivo{% else %}Assista à gravação{% endif %}</a>
+          {% else %}<span class="text-sm text-morada-muted">{% if futuro %}Link da transmissão em breve{% else %}Gravação ainda não disponível{% endif %}</span>{% endif %}
+        {% endwith %}
+      </div></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</div>

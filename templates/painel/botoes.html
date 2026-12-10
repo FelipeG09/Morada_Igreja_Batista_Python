@@ -1,0 +1,5 @@
+{% load morada %}
+<div class="flex gap-3">
+  <button type="submit" class="{% botao 'primary' %}">{% if item %}Salvar alterações{% else %}{{ criar }}{% endif %}</button>
+  {% if item %}<a href="/admin/{{ secao }}" class="{% botao 'ghost' %}">{{ cancelar|default:"Cancelar" }}</a>{% endif %}
+</div>

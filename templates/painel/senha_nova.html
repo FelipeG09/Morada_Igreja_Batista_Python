@@ -1,0 +1,17 @@
+{% extends "painel/acesso.html" %}
+{% load morada %}
+{% block cartao %}
+<h1 class="font-display text-xl font-semibold text-morada-text">Criar nova senha</h1>
+{% if validlink %}
+<form method="post" class="flex flex-col gap-4" data-enviando="Salvando...">
+  {% csrf_token %}
+  {% include "painel/senha.html" with id="id_new_password1" nome="new_password1" rotulo="Nova senha" auto="new-password" %}
+  {% include "painel/senha.html" with id="id_new_password2" nome="new_password2" rotulo="Repita a nova senha" auto="new-password" %}
+  {% for campo, erros in form.errors.items %}{% for e in erros %}{% include "partes/erro.html" with texto=e %}{% endfor %}{% endfor %}
+  <button type="submit" class="{% botao 'primary' %}">Salvar senha</button>
+</form>
+{% else %}
+  {% include "partes/erro.html" with texto="Este link expirou ou já foi usado. Peça um novo." %}
+  <a href="/admin/senha/recuperar" class="{% botao 'primary' %}">Pedir novo link</a>
+{% endif %}
+{% endblock %}

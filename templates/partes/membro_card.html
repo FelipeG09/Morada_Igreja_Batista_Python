@@ -1,0 +1,12 @@
+<article class="flex flex-col items-center gap-4 rounded-card border border-morada-border bg-morada-surface p-6 text-center shadow-sm">
+  {% if foto %}
+    <img src="{{ foto }}" alt="" width="112" height="112" loading="lazy" class="h-28 w-28 rounded-full object-cover ring-4 ring-morada-surface-2">
+  {% else %}
+    <div aria-hidden="true" class="flex h-28 w-28 items-center justify-center rounded-full bg-morada-surface-2 font-display text-2xl font-bold text-morada-gold ring-4 ring-morada-surface-2">{{ membro.iniciais }}</div>
+  {% endif %}
+  <div>
+    <h3 class="font-display text-lg font-bold text-morada-text">{{ membro.nome }}</h3>
+    <p class="mt-0.5 text-sm font-semibold text-morada-gold">{{ membro.cargo }}</p>
+  </div>
+  {% if membro.bio %}<p class="text-sm leading-relaxed text-morada-muted">{{ membro.bio }}</p>{% endif %}
+</article>

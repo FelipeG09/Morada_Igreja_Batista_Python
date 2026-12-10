@@ -1,0 +1,21 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR" class="h-full antialiased">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{{ igreja.nome }}{% endblock %}</title>
+  <meta name="description" content="{% block descricao %}{{ igreja.tagline }}{% endblock %}">
+  <meta property="og:site_name" content="{{ igreja.nome }}">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  {% block meta %}{% endblock %}
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="48x48">
+  <link rel="icon" href="{% static 'img/icon.png' %}" type="image/png">
+  <link rel="stylesheet" href="{% static 'css/morada.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body class="min-h-full flex flex-col bg-morada-bg font-sans text-morada-text">
+  {% block corpo %}{% endblock %}
+</body>
+</html>

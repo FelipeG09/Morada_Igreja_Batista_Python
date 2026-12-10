@@ -1,0 +1,45 @@
+{% extends "painel/base.html" %}
+{% load morada %}
+{% block painel %}
+<div class="flex flex-col gap-10">
+  {% include "painel/titulo.html" with kicker="Painel administrativo" titulo="Visão geral" subtitulo="Veja o que está acontecendo no site e escolha o que quer gerenciar." %}
+  <section aria-labelledby="titulo-resumo" class="flex flex-col gap-4">
+    <h2 id="titulo-resumo" class="font-display text-lg font-semibold text-morada-text">Resumo</h2>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <li><a href="/admin/eventos" class="flex h-full flex-col gap-1 rounded-card border border-morada-border bg-morada-surface p-4 transition-[border-color,box-shadow] duration-150 hover:border-morada-gold hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold">
+        <span class="text-sm font-medium text-morada-muted">Próximos eventos</span>
+        <span class="font-display text-2xl font-bold tabular-nums text-morada-text">{{ proximos_eventos }}</span>
+        {% if not proximos_eventos %}<span class="text-sm text-morada-muted">Nenhum evento com data futura.</span>{% endif %}
+        <span class="mt-auto pt-2 text-sm font-medium text-morada-gold">Gerenciar eventos</span>
+      </a></li>
+      <li><a href="/admin/cultos" class="flex h-full flex-col gap-1 rounded-card border border-morada-border bg-morada-surface p-4 transition-[border-color,box-shadow] duration-150 hover:border-morada-gold hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold">
+        <span class="text-sm font-medium text-morada-muted">Próximo culto com transmissão</span>
+        <span class="font-display text-2xl font-bold tabular-nums text-morada-text">{% if proximo_culto %}{{ proximo_culto.data_hora|data_hora_curta }}{% else %}Nenhum{% endif %}</span>
+        <span class="text-sm text-morada-muted">{{ proximo_culto.titulo|default:"Cadastre o próximo culto." }}</span>
+        <span class="mt-auto pt-2 text-sm font-medium text-morada-gold">Gerenciar cultos</span>
+      </a></li>
+      <li><a href="/admin/cultos" class="flex h-full flex-col gap-1 rounded-card border border-morada-border bg-morada-surface p-4 transition-[border-color,box-shadow] duration-150 hover:border-morada-gold hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold">
+        <span class="text-sm font-medium text-morada-muted">Cultos sem gravação (30 dias)</span>
+        <span class="font-display text-2xl font-bold tabular-nums text-morada-text">{{ sem_gravacao }}</span>
+        <span class="text-sm text-morada-muted">{% if sem_gravacao %}Adicione o link do YouTube quando a gravação estiver pronta.{% else %}Tudo em dia.{% endif %}</span>
+        <span class="mt-auto pt-2 text-sm font-medium text-morada-gold">Adicionar links</span>
+      </a></li>
+    </ul>
+  </section>
+  {% for grupo, itens in menu_painel %}
+    <div class="flex flex-col gap-4">
+      <h2 class="font-display text-lg font-semibold text-morada-text">{{ grupo }}</h2>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {% for rotulo, href, descricao in itens %}
+        <li><a href="{{ href }}" class="block h-full rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold">
+          <div class="rounded-card border border-morada-border bg-morada-surface flex h-full flex-col gap-1 p-4 transition-[border-color,box-shadow] duration-150 hover:border-morada-gold hover:shadow-sm">
+            <p class="text-base font-medium text-morada-text">{{ rotulo }}</p>
+            <p class="text-sm text-morada-muted">{{ descricao }}</p>
+          </div>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

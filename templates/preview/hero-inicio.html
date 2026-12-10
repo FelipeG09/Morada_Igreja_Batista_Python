@@ -1,0 +1,5 @@
+{% extends "preview/base.html" %}
+{% block previa %}
+{% include "partes/hero_inicio.html" %}
+<div class="bg-morada-surface p-5"><p class="whitespace-pre-line text-sm leading-relaxed text-morada-muted">{{ texto|default:igreja.texto_padrao }}</p></div>
+{% endblock %}

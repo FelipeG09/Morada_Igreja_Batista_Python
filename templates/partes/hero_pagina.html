@@ -1,0 +1,9 @@
+<section class="relative overflow-hidden bg-morada-dark py-14 text-white sm:py-20 lg:py-24">
+  <div aria-hidden="true" class="pointer-events-none absolute -top-24 right-[-8%] h-72 w-72 rounded-full bg-morada-brand/20 blur-3xl sm:h-96 sm:w-96"></div>
+  {% include "partes/arte.html" with tema=cabecalho.arte %}
+  <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 relative flex flex-col gap-3">
+    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-morada-brand">{{ cabecalho.kicker }}</span>
+    <h1 class="max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{{ cabecalho.titulo }}</h1>
+    {% if cabecalho.subtitulo %}<p class="max-w-2xl text-base leading-relaxed text-morada-dark-text sm:text-lg">{{ cabecalho.subtitulo }}</p>{% endif %}
+  </div>
+</section>

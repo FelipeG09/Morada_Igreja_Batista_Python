@@ -1,0 +1,16 @@
+{% extends "painel/acesso.html" %}
+{% load morada %}
+{% block cartao %}
+<h1 class="font-display text-xl font-semibold text-morada-text">Recuperar senha</h1>
+<form method="post" class="flex flex-col gap-4" data-enviando="Enviando...">
+  {% csrf_token %}
+  <div class="flex flex-col gap-1">
+    <label for="email" class="text-sm font-medium text-morada-text">E-mail</label>
+    <input id="email" name="email" type="email" required autocomplete="email" class="{% campo %}">
+  </div>
+  {% if erro %}{% include "partes/erro.html" with texto=erro %}{% endif %}
+  {% if enviado %}{% include "partes/sucesso.html" with texto="Se o e-mail informado tiver uma conta, enviamos um link para redefinir a senha." %}{% endif %}
+  <button type="submit" class="{% botao 'primary' %}">Enviar link de recuperação</button>
+  <a href="/admin/login" class="flex min-h-[44px] items-center justify-center text-sm font-medium text-morada-muted underline underline-offset-2 hover:text-morada-text">Voltar para o login</a>
+</form>
+{% endblock %}

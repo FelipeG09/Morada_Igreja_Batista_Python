@@ -1,0 +1,11 @@
+{% load morada %}
+<section class="bg-morada-bg">
+  <h1 class="sr-only">{{ igreja.nome }}</h1>
+  {% if banner %}<img src="{{ banner }}" alt="" width="1920" height="960" fetchpriority="high" class="h-auto w-full bg-morada-surface-2">{% endif %}
+  <div class="border-b border-morada-border">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 flex animate-entrada flex-col gap-3 py-5 sm:flex-row sm:items-center sm:py-6">
+      <a href="/cultos" class="{% botao 'primary' 'w-full sm:w-auto' %}">Ver horários de cultos</a>
+      <a href="/contato" class="{% botao 'secondary' 'w-full sm:w-auto' %}">Fale conosco</a>
+    </div>
+  </div>
+</section>

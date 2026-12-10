@@ -1,0 +1,20 @@
+{% extends "painel/acesso.html" %}
+{% load morada %}
+{% block cartao %}
+<div>
+  <h1 class="font-display text-xl font-semibold text-morada-text">Painel administrativo</h1>
+  <p class="text-sm text-morada-muted">Entre com sua conta de administrador.</p>
+</div>
+<form method="post" action="/admin/login" class="flex flex-col gap-4" data-enviando="Entrando...">
+  {% csrf_token %}
+  <div class="flex flex-col gap-1">
+    <label for="email" class="text-sm font-medium text-morada-text">E-mail</label>
+    <input id="email" name="email" type="email" required autocomplete="email" value="{{ email }}" class="{% campo %}">
+  </div>
+  {% include "painel/senha.html" with id="senha" nome="senha" rotulo="Senha" auto="current-password" %}
+  {% if erro %}{% include "partes/erro.html" with texto=erro %}{% endif %}
+  {% for m in messages %}{% include "partes/sucesso.html" with texto=m %}{% endfor %}
+  <button type="submit" class="{% botao 'primary' %}">Entrar</button>
+  <a href="/admin/senha/recuperar" class="flex min-h-[44px] items-center justify-center text-sm font-medium text-morada-muted underline underline-offset-2 hover:text-morada-text">Esqueci minha senha</a>
+</form>
+{% endblock %}

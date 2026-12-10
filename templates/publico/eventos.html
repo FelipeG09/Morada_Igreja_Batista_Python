@@ -1,0 +1,24 @@
+{% extends "base_publico.html" %}
+{% block titulo %}Eventos | {{ igreja.nome }}{% endblock %}
+{% block descricao %}Próximos eventos da Morada Igreja Batista.{% endblock %}
+{% block conteudo %}
+<div class="flex flex-col">
+  {% include "partes/hero_pagina.html" %}
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 flex flex-col gap-8">
+      {% if pagina.texto %}<p class="max-w-2xl whitespace-pre-line text-base leading-relaxed text-morada-muted">{{ pagina.texto }}</p>{% endif %}
+      {% if eventos %}
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {% for evento in eventos %}
+          <li><a href="/eventos/{{ evento.id }}" class="block h-full">
+            {% if evento.imagem_capa %}{% include "partes/evento_card.html" with imagem=evento.imagem_capa.url %}{% else %}{% include "partes/evento_card.html" with imagem="" %}{% endif %}
+          </a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        {% include "partes/vazio.html" with titulo="Nenhum evento no momento" descricao="Fique de olho, em breve teremos novidades por aqui." %}
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

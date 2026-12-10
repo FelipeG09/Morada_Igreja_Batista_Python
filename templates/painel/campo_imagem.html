@@ -1,0 +1,15 @@
+<div class="flex flex-col gap-2" data-campo-imagem>
+  <span class="text-sm font-medium text-morada-text">{{ rotulo }}</span>
+  {% if dimensao %}<p class="text-xs text-morada-muted">Dimensão ideal: {{ dimensao }}</p>{% endif %}
+  <input type="hidden" name="remover_{{ nome }}" value="0" data-remover-valor>
+  <div class="flex items-center gap-4" data-atual {% if not url %}hidden{% endif %}>
+    <img {% if url %}src="{{ url }}"{% endif %} alt="" data-miniatura class="h-20 w-20 shrink-0 rounded-control border border-morada-border object-cover">
+    <div class="flex flex-col gap-2">
+      <label for="{{ id }}" class="inline-flex min-h-[36px] w-fit cursor-pointer items-center rounded-control border border-morada-border bg-morada-surface px-3 text-sm font-medium text-morada-text hover:border-morada-gold">Trocar imagem</label>
+      <button type="button" data-remover class="w-fit text-sm text-morada-danger underline underline-offset-2">Remover imagem</button>
+    </div>
+  </div>
+  <input id="{{ id }}" name="{{ nome }}" type="file" accept="image/jpeg,image/png,image/webp" aria-label="{{ rotulo }}" class="{% if url %}sr-only{% else %}min-h-[44px] text-base text-morada-text file:mr-3 file:rounded-control file:border-0 file:bg-morada-gold file:px-3 file:py-2 file:text-sm file:font-medium file:text-morada-ink hover:file:bg-morada-gold-soft{% endif %}">
+  <p class="text-sm text-morada-danger" role="alert" data-erro-imagem hidden></p>
+  {% if ajuda %}<p class="text-xs text-morada-muted">{{ ajuda }}</p>{% endif %}
+</div>

@@ -1,0 +1,80 @@
+{% extends "painel/base.html" %}
+{% load morada %}
+{% block painel %}
+<div class="flex flex-col gap-8">
+  {% include "painel/titulo.html" with titulo="Eventos" subtitulo="Cadastre os eventos exibidos na página pública." %}
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
+    <form id="formulario-admin" method="post" action="/admin/{{ secao }}" enctype="multipart/form-data" class="scroll-mt-24 flex flex-1 flex-col gap-6 rounded-card border border-morada-border bg-morada-surface p-6 shadow-sm lg:max-w-2xl" data-enviando="Salvando...">
+      {% csrf_token %}{% if item %}<input type="hidden" name="id" value="{{ item.id }}">{% endif %}
+      <div class="flex flex-col gap-1">
+        <h2 class="font-display text-xl font-semibold text-morada-text">{% if item %}Editar evento{% else %}Novo evento{% endif %}</h2>
+        <p class="text-sm text-morada-muted">Preencha os dados abaixo. Os campos ficam formatados automaticamente enquanto você digita.</p>
+      </div>
+      <div class="flex flex-col gap-4 rounded-card bg-morada-surface-2/60 p-4">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-morada-gold">Informações gerais</h3>
+        <div class="flex flex-col gap-1"><label for="titulo" class="text-sm font-medium text-morada-text">Título</label>
+          <input id="titulo" name="titulo" type="text" required maxlength="200" value="{{ v.titulo }}" class="{% campo %}"></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="flex flex-col gap-1"><label for="data" class="text-sm font-medium text-morada-text">Data (opcional)</label>
+            <input id="data" name="data" type="date" value="{{ v.data }}" class="{% campo %}">
+            <p class="text-xs text-morada-muted">Deixe em branco para um evento sem data definida: ele aparece por último na lista pública, sem data na apresentação.</p></div>
+          <div class="flex flex-col gap-1"><label for="horario" class="text-sm font-medium text-morada-text">Horário</label>
+            <input id="horario" name="horario" type="time" value="{{ v.horario }}" class="{% campo %}"></div>
+        </div>
+        <div class="flex flex-col gap-1"><label for="descricao" class="text-sm font-medium text-morada-text">Descrição</label>
+          <textarea id="descricao" name="descricao" rows="3" class="{% area %}">{{ v.descricao }}</textarea></div>
+      </div>
+      <div class="flex flex-col gap-3 rounded-card bg-morada-surface-2/60 p-4">
+        <div class="flex flex-col gap-0.5">
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-morada-gold">Local</h3>
+          <p class="text-sm text-morada-muted">Informe o CEP e busque para preencher o endereço automaticamente.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">
+          <div class="flex flex-col gap-1"><label for="cep" class="text-sm font-medium text-morada-text">CEP</label>
+            <input id="cep" name="cep" type="text" inputmode="numeric" placeholder="00000-000" value="{{ v.cep }}" data-mascara="cep" class="{% campo %}"></div>
+          <div class="flex flex-col gap-1"><label for="numero" class="text-sm font-medium text-morada-text">Número</label>
+            <input id="numero" name="numero" type="text" maxlength="20" value="{{ v.numero }}" class="{% campo %}"></div>
+          <div class="flex items-end"><button type="button" data-buscar-cep class="{% botao 'ghost' 'w-full whitespace-nowrap sm:w-auto' %}">Buscar endereço</button></div>
+        </div>
+        <p class="text-sm text-morada-danger" role="alert" data-erro-cep hidden></p>
+        <div class="flex flex-col gap-1"><label for="local" class="text-sm font-medium text-morada-text">Endereço completo</label>
+          <input id="local" name="local" type="text" maxlength="300" placeholder="Preenchido automaticamente pelo CEP, ou digite manualmente" value="{{ v.local }}" class="{% campo %}"></div>
+      </div>
+      <div class="flex flex-col gap-4 rounded-card bg-morada-surface-2/60 p-4">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-morada-gold">Valores e imagem</h3>
+        <div class="flex flex-col gap-1"><label for="valores" class="text-sm font-medium text-morada-text">Valores</label>
+          <input id="valores" name="valores" type="text" inputmode="numeric" maxlength="100" placeholder="R$ 0,00" value="{{ v.valores }}" data-mascara="moeda" class="{% campo %}">
+          <p class="text-sm text-morada-muted">Deixe em branco se o evento for gratuito.</p></div>
+        {% if item.imagem_capa %}{% include "painel/campo_imagem.html" with rotulo="Imagem de capa" nome="imagem_capa" id="imagem_capa" url=item.imagem_capa.url dimensao="1200×600px, formato paisagem (proporção 2:1)" %}
+        {% else %}{% include "painel/campo_imagem.html" with rotulo="Imagem de capa" nome="imagem_capa" id="imagem_capa" url="" dimensao="1200×600px, formato paisagem (proporção 2:1)" %}{% endif %}
+      </div>
+      {% include "painel/mensagens.html" %}
+      <div class="border-t border-morada-border pt-4">{% include "painel/botoes.html" with criar="Criar evento" cancelar="Concluir edição" %}</div>
+    </form>
+    <div class="flex-1 lg:sticky lg:top-20">{% include "painel/previa.html" with tipo="evento" rota="seusite.com/eventos" formulario="formulario-admin" %}</div>
+  </div>
+  <div class="flex flex-col gap-3">
+    <h2 class="font-display text-lg font-semibold text-morada-text">Eventos cadastrados</h2>
+    {% if not itens %}{% include "partes/vazio.html" with titulo="Nenhum evento cadastrado ainda" %}{% else %}
+    <div role="region" aria-label="Tabela. Role para o lado para ver todas as colunas." tabindex="0" class="rounded-card border border-morada-border bg-morada-surface overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold">
+      <table class="w-full min-w-[640px] text-left text-sm tabular-nums">
+        <thead class="border-b border-morada-border text-morada-muted"><tr>
+          <th scope="col" class="px-4 py-3 font-medium">Título</th><th scope="col" class="px-4 py-3 font-medium">Data</th><th scope="col" class="px-4 py-3 font-medium">Horário</th><th scope="col" class="px-4 py-3 font-medium">Valores</th><th scope="col" class="px-4 py-3 font-medium">Ações</th>
+        </tr></thead>
+        <tbody>
+          {% for r in itens %}
+          <tr class="border-b border-morada-border/60 transition-colors last:border-0 {% if item.id == r.id %}bg-morada-gold/10{% else %}hover:bg-morada-surface-2/40{% endif %}">
+            <td class="px-4 py-3 text-morada-text">{{ r.titulo }}</td>
+            <td class="px-4 py-3 text-morada-muted">{{ r.data|date:"d/m/Y"|default:"-" }}</td>
+            <td class="px-4 py-3 text-morada-muted">{{ r.horario|default:"-" }}</td>
+            <td class="px-4 py-3 text-morada-muted">{{ r.valores|default:"-" }}</td>
+            <td class="px-4 py-3">{% with pergunta="Excluir o evento "|add:r.titulo|add:"?" %}{% if item.id == r.id %}{% include "painel/acoes.html" with registro=r nome=r.titulo editando=True %}{% else %}{% include "painel/acoes.html" with registro=r nome=r.titulo %}{% endif %}{% endwith %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

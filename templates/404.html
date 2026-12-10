@@ -1,0 +1,16 @@
+{% extends "base_publico.html" %}
+{% load morada %}
+{% block titulo %}Página não encontrada | {{ igreja.nome }}{% endblock %}
+{% block conteudo %}
+<section class="py-20 sm:py-28">
+  <div class="mx-auto w-full max-w-xl px-5 sm:px-8 flex flex-col items-start gap-4">
+    <p class="font-display text-5xl font-bold text-morada-brand">404</p>
+    <h1 class="font-display text-2xl font-bold text-morada-text sm:text-3xl">Não encontramos esta página</h1>
+    <p class="text-base leading-relaxed text-morada-muted">O endereço pode ter mudado ou o evento já não está mais disponível. Você pode voltar ao início ou ver o que está acontecendo na igreja.</p>
+    <div class="flex flex-wrap gap-3 pt-2">
+      <a href="/" class="{% botao 'primary' %}">Voltar ao início</a>
+      <a href="/eventos" class="{% botao 'secondary' %}">Ver eventos</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

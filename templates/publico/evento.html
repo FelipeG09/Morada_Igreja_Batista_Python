@@ -1,0 +1,63 @@
+{% extends "base_publico.html" %}
+{% load morada %}
+{% block titulo %}{{ evento.titulo }} | {{ igreja.nome }}{% endblock %}
+{% block descricao %}{{ descricao_curta|default:igreja.tagline }}{% endblock %}
+{% block meta %}<meta property="og:title" content="{{ evento.titulo }}">
+  {% if descricao_curta %}<meta property="og:description" content="{{ descricao_curta }}">{% endif %}
+  {% if imagem_social %}<meta property="og:image" content="{{ imagem_social }}">{% endif %}{% endblock %}
+{% block conteudo %}
+<div class="flex flex-col">
+  {% include "partes/hero_pagina.html" %}
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 flex flex-col gap-6">
+      <a href="/eventos" class="inline-flex min-h-[44px] w-fit items-center gap-2 text-sm font-medium text-morada-gold underline underline-offset-2 hover:text-morada-gold-soft">{% icone "seta" "h-4 w-4 rotate-180" %} Voltar para Eventos</a>
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-12">
+        <div class="flex flex-col gap-8">
+          {% if evento.imagem_capa %}
+            <div class="flex justify-center overflow-hidden rounded-card bg-morada-surface-2">
+              <img src="{{ evento.imagem_capa.url }}" alt="" class="h-auto max-h-[32rem] w-auto max-w-full">
+            </div>
+          {% endif %}
+          <dl class="grid gap-5 sm:grid-cols-2">
+            {% if evento.data %}<div class="flex items-start gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-morada-surface-2 text-morada-gold">{% icone "calendario" %}</span>
+              <div class="flex min-w-0 flex-col"><dt class="text-sm font-medium text-morada-muted">Data</dt><dd class="flex flex-col text-base font-medium text-morada-text [overflow-wrap:anywhere]">{{ evento.data|evento_longa }}</dd></div>
+            </div>{% endif %}
+            {% if evento.horario %}<div class="flex items-start gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-morada-surface-2 text-morada-gold">{% icone "relogio" %}</span>
+              <div class="flex min-w-0 flex-col"><dt class="text-sm font-medium text-morada-muted">Horário</dt><dd class="flex flex-col text-base font-medium text-morada-text [overflow-wrap:anywhere]">{{ evento.horario }}</dd></div>
+            </div>{% endif %}
+            {% if evento.local %}<div class="flex items-start gap-3 sm:col-span-2">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-morada-surface-2 text-morada-gold">{% icone "pin" %}</span>
+              <div class="flex min-w-0 flex-col"><dt class="text-sm font-medium text-morada-muted">Local</dt><dd class="flex flex-col text-base font-medium text-morada-text [overflow-wrap:anywhere]">{{ evento.local }}
+                <a href="{{ mapa_url }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex min-h-[44px] w-fit items-center text-sm font-medium text-morada-gold underline underline-offset-2 hover:text-morada-gold-soft">Ver no mapa<span class="sr-only"> (abre em nova aba)</span></a></dd></div>
+            </div>{% endif %}
+            {% if evento.valores %}<div class="flex items-start gap-3 sm:col-span-2">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-morada-surface-2 text-morada-gold">{% icone "ingresso" %}</span>
+              <div class="flex min-w-0 flex-col"><dt class="text-sm font-medium text-morada-muted">Valores</dt><dd class="flex flex-col text-base font-medium text-morada-text [overflow-wrap:anywhere]">{{ evento.valores }}</dd></div>
+            </div>{% endif %}
+          </dl>
+          {% if evento.descricao %}
+            <div class="flex flex-col gap-3 border-t border-morada-border pt-8">
+              <h2 class="font-display text-xl font-semibold text-morada-text">Sobre o evento</h2>
+              <p class="max-w-prose whitespace-pre-line text-base leading-relaxed text-morada-muted">{{ evento.descricao }}</p>
+            </div>
+          {% endif %}
+        </div>
+        <div class="rounded-card border border-morada-border bg-morada-surface p-5 sm:p-6 lg:sticky lg:top-24">
+          <div class="flex flex-col items-start gap-3">
+            <h2 class="font-display text-xl font-semibold text-morada-text">Participação</h2>
+            {% if ja_aconteceu %}
+              <p class="text-base leading-relaxed text-morada-muted">Este evento já aconteceu. Veja o que vem por aí na página de eventos.</p>
+              <a href="/eventos" class="{% botao 'secondary' %}">Ver próximos eventos</a>
+            {% else %}
+              <p class="text-base leading-relaxed text-morada-muted">Não é preciso se inscrever. É só chegar, você é bem-vindo.</p>
+              <a href="/contato" class="{% botao 'secondary' %}">Fale conosco</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% load morada %}
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+  <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full text-morada-brand" fill="currentColor">
+    {% respingos tema as lista %}{% for pontos, opacidade in lista %}<polygon points="{{ pontos }}" opacity="{{ opacidade }}"></polygon>{% endfor %}
+  </svg>
+  <svg viewBox="0 0 200 200" class="absolute -right-6 top-1/2 h-40 w-40 -translate-y-1/2 text-morada-brand opacity-20 sm:right-[6%] sm:h-52 sm:w-52 sm:opacity-60 lg:right-[10%] lg:h-64 lg:w-64" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    {% if tema == "programacao" %}
+      <path d="M100 62C80 46 50 44 28 54v96c22-10 52-8 72 8 20-16 50-18 72-8V54c-22-10-52-8-72 8z"/><path d="M100 62v96"/>
+    {% elif tema == "eventos" %}
+      <rect x="30" y="44" width="140" height="128" rx="18"/><path d="M30 86h140M66 28v30M134 28v30"/><path d="M100 152c-30-21-22-45 0-30 22-15 30 9 0 30z"/>
+    {% elif tema == "sobre" %}
+      <path d="M28 172L100 30l72 142"/><path d="M100 98v72M78 124h44"/>
+    {% else %}
+      <path d="M40 46h120a18 18 0 0 1 18 18v66a18 18 0 0 1-18 18H98l-36 30v-30H40a18 18 0 0 1-18-18V64a18 18 0 0 1 18-18z"/><path d="M68 97h.1M100 97h.1M132 97h.1"/>
+    {% endif %}
+  </svg>
+</div>

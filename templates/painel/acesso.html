@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Painel administrativo | {{ igreja.nome }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block scripts %}<script src="{% static 'js/painel.js' %}" defer></script>{% endblock %}
+{% block corpo %}
+<main class="flex min-h-screen flex-col items-center justify-center gap-8 px-4 py-8">
+  {% include "partes/logo.html" with tamanho=40 %}
+  <div class="rounded-card border border-morada-border bg-morada-surface flex w-full max-w-sm flex-col gap-6 p-6">
+    {% block cartao %}{% endblock %}
+  </div>
+</main>
+{% endblock %}

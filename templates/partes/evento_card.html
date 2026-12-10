@@ -1,0 +1,17 @@
+{% load morada %}
+<div class="h-full transition-transform duration-300 hover:-translate-y-1 active:scale-[0.98]">
+  <div class="rounded-card border border-morada-border bg-morada-surface flex h-full flex-col overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-morada-gold hover:shadow-md">
+    {% if imagem %}
+      <div class="relative h-40 w-full"><img src="{{ imagem }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover"></div>
+    {% else %}
+      <div aria-hidden="true" class="flex h-40 w-full items-center justify-center bg-morada-surface-2">
+        <span class="font-display text-lg font-semibold text-morada-gold">{{ evento.titulo|default:"Título do evento" }}</span>
+      </div>
+    {% endif %}
+    <div class="flex flex-1 flex-col gap-1.5 p-4">
+      <p class="font-display text-base font-semibold text-morada-text">{{ evento.titulo|default:"Título do evento" }}</p>
+      {% if evento.data or evento.horario %}<p class="text-sm font-medium text-morada-gold">{{ evento.data|evento_curta }}{% if evento.data and evento.horario %} às {% endif %}{{ evento.horario }}</p>{% endif %}
+      {% if evento.descricao %}<p class="line-clamp-2 text-sm text-morada-muted">{{ evento.descricao }}</p>{% endif %}
+    </div>
+  </div>
+</div>

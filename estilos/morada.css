@@ -1,0 +1,166 @@
+/* Fonte do estilo do site. Depois de editar, gere static/css/morada.css (ver README). */
+@import "tailwindcss" source(none);
+@source "../templates";
+@source "../igreja/templatetags";
+@source "../static/js";
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/rubik-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/rubik-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  /* Papel - fundo claro e quente */
+  --color-morada-bg: #fbf6ef;
+  --color-morada-surface: #fffdf9;
+  --color-morada-surface-2: #f3e9db;
+  --color-morada-border: #e8e2dc;
+  /* Contorno de campos de formulario: precisa de 3:1 contra o fundo (WCAG 1.4.11),
+     o que a borda decorativa acima (1,07:1) nao atinge. */
+  --color-morada-border-strong: #8f8277;
+
+  /* Tinta - texto sobre fundo claro */
+  --color-morada-text: #1c1512;
+  --color-morada-muted: #6e5f57;
+
+  /* Dourado-terra - cor de ação (links, botões, foco). Escurecido para passar
+     de 4,5:1 (WCAG AA) em texto pequeno sobre todos os fundos claros:
+     5,2:1 no bg, 5,5:1 no surface, 4,7:1 no surface-2 e 5,6:1 com texto branco. */
+  --color-morada-gold: #85620c;
+  --color-morada-gold-soft: #6b4d0e;
+  --color-morada-ink: #ffffff;
+
+  /* Dourado - cor decorativa de marca, tirada da logo real */
+  --color-morada-brand: #c6a05c;
+  --color-morada-brand-soft: #e4c88f;
+
+  /* Superficies escuras (hero, rodape, cabecalho do admin) */
+  --color-morada-dark: #120d0a;
+  --color-morada-dark-2: #2b211c;
+  --color-morada-dark-text: #f3e9db;
+  --color-morada-dark-muted: #a69990;
+  --color-morada-dark-border: #453832;
+
+  --color-morada-danger: #b91c1c;
+  --color-morada-success: #15803d;
+
+  /* Cantos: uma regra só para o site inteiro.
+     - control: botões e campos de formulário
+     - card: cartões, painéis, imagens e mapas
+     - rounded-full fica só para o que é redondo por natureza (avatar, chips do menu, selos). */
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+
+  /* Curva única das animações de entrada (desacelera ao chegar). */
+  --ease-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Rubik", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-morada-bg);
+  color: var(--color-morada-text);
+}
+
+::selection {
+  background-color: var(--color-morada-brand-soft);
+  color: var(--color-morada-dark);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* A faixa pausa com o mouse em cima ou pelo botão de pausa (ver static/js/site.js). */
+.animate-marquee:hover,
+.animate-marquee[data-pausado="true"] {
+  animation-play-state: paused;
+}
+
+/* Entrada discreta em CSS puro: roda sem depender do JavaScript carregar,
+   então nunca deixa conteúdo invisível à espera de script. */
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-entrada {
+  animation: entrada 500ms var(--ease-entrada) 150ms backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Secoes que surgem ao entrar na tela (a classe e aplicada por static/js/site.js). */
+.revelar {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 450ms var(--ease-entrada), transform 450ms var(--ease-entrada);
+}
+
+.revelar.revelado {
+  opacity: 1;
+  transform: none;
+}

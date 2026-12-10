@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="flex min-h-screen flex-col">
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-morada-gold focus:px-4 focus:py-3 focus:text-base focus:font-semibold focus:text-morada-ink focus:outline-none focus:ring-2 focus:ring-morada-text">Pular para o conteúdo</a>
+  {% include "partes/cabecalho.html" %}
+  <main id="conteudo" tabindex="-1" class="flex-1 scroll-mt-20 focus:outline-none">
+    {% block conteudo %}{% endblock %}
+  </main>
+  {% include "partes/rodape.html" %}
+</div>
+{% endblock %}

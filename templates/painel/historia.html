@@ -1,0 +1,43 @@
+{% extends "painel/base.html" %}
+{% load morada %}
+{% block painel %}
+<div class="flex flex-col gap-8">
+  {% include "painel/titulo.html" with titulo="Linha do tempo" subtitulo="Marcos da história da igreja, exibidos em ordem na página pública Sobre." %}
+  <form id="formulario-admin" method="post" action="/admin/{{ secao }}" class="scroll-mt-24 flex flex-col gap-4 rounded-card border border-morada-border bg-morada-surface p-4 sm:max-w-md" data-enviando="Salvando...">
+    {% csrf_token %}{% if item %}<input type="hidden" name="id" value="{{ item.id }}">{% endif %}
+    <h2 class="font-display text-lg font-semibold text-morada-text">{% if item %}Editar marco{% else %}Novo marco{% endif %}</h2>
+    <div class="flex flex-col gap-1"><label for="ano" class="text-sm font-medium text-morada-text">Ano</label>
+      <input id="ano" name="ano" type="text" required maxlength="20" placeholder="Ex: 2010" value="{{ v.ano }}" class="{% campo %}"></div>
+    <div class="flex flex-col gap-1"><label for="titulo" class="text-sm font-medium text-morada-text">Título</label>
+      <input id="titulo" name="titulo" type="text" required maxlength="200" placeholder="Ex: Primeiros encontros" value="{{ v.titulo }}" class="{% campo %}"></div>
+    <div class="flex flex-col gap-1"><label for="descricao" class="text-sm font-medium text-morada-text">Descrição</label>
+      <textarea id="descricao" name="descricao" rows="3" class="{% area %}">{{ v.descricao }}</textarea></div>
+    <div class="flex flex-col gap-1"><label for="ordem" class="text-sm font-medium text-morada-text">Ordem de exibição</label>
+      <input id="ordem" name="ordem" type="number" inputmode="numeric" value="{{ v.ordem }}" class="{% campo %}"></div>
+    {% include "painel/mensagens.html" %}
+    {% include "painel/botoes.html" with criar="Criar marco" %}
+  </form>
+  <div class="flex flex-col gap-3">
+    <h2 class="font-display text-lg font-semibold text-morada-text">Marcos cadastrados</h2>
+    {% if not itens %}{% include "partes/vazio.html" with titulo="Nenhum marco cadastrado ainda" %}{% else %}
+    <div role="region" aria-label="Tabela. Role para o lado para ver todas as colunas." tabindex="0" class="rounded-card border border-morada-border bg-morada-surface overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold">
+      <table class="w-full min-w-[560px] text-left text-sm tabular-nums">
+        <thead class="border-b border-morada-border text-morada-muted"><tr>
+          <th scope="col" class="px-4 py-3 font-medium">Ano</th><th scope="col" class="px-4 py-3 font-medium">Título</th><th scope="col" class="px-4 py-3 font-medium">Ordem</th><th scope="col" class="px-4 py-3 font-medium">Ações</th>
+        </tr></thead>
+        <tbody>
+          {% for r in itens %}
+          <tr class="border-b border-morada-border/60 transition-colors last:border-0 {% if item.id == r.id %}bg-morada-gold/10{% else %}hover:bg-morada-surface-2/40{% endif %}">
+            <td class="px-4 py-3 text-morada-text">{{ r.ano }}</td>
+            <td class="px-4 py-3 text-morada-muted">{{ r.titulo }}</td>
+            <td class="px-4 py-3 text-morada-muted">{{ r.ordem }}</td>
+            <td class="px-4 py-3">{% with pergunta="Excluir "|add:r.titulo|add:"?" %}{% if item.id == r.id %}{% include "painel/acoes.html" with registro=r nome=r.titulo editando=True %}{% else %}{% include "painel/acoes.html" with registro=r nome=r.titulo %}{% endif %}{% endwith %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

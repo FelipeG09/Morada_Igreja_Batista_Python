@@ -1,0 +1,27 @@
+{% load morada %}
+<header class="sticky top-0 z-30 border-b border-morada-border bg-morada-bg/90 backdrop-blur-md">
+  <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 flex items-center justify-between py-3">
+    <a href="/">{% include "partes/logo.html" with tamanho=34 %}</a>
+    <nav aria-label="Navegação principal" class="hidden items-center gap-1 lg:flex">
+      {% for rotulo, href in menu_site %}{% ativo href as atual %}
+        <a href="{{ href }}" {% if atual %}aria-current="page"{% endif %} class="rounded-full px-4 py-2 text-sm font-medium transition-colors {% if atual %}bg-morada-text/8 text-morada-text{% else %}text-morada-muted hover:bg-morada-text/5 hover:text-morada-text{% endif %}">{{ rotulo }}</a>
+      {% endfor %}
+    </nav>
+    <div class="hidden lg:block"><a href="/eventos" class="{% botao 'primary' 'min-h-0 py-2.5 text-sm' %}">Ver eventos</a></div>
+    <button type="button" class="relative flex h-11 w-11 items-center justify-center rounded-full text-morada-text hover:bg-morada-text/5 lg:hidden" data-menu="menu-mobile" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+      {% include "partes/hamburguer.html" %}
+    </button>
+  </div>
+  <div id="menu-mobile" inert class="grid overflow-hidden border-t border-morada-border bg-morada-bg transition-[grid-template-rows] duration-300 ease-out lg:hidden grid-rows-[0fr]">
+    <div class="overflow-hidden">
+      <div class="mx-auto w-full max-w-5xl px-5 sm:px-8">
+        <nav aria-label="Navegação mobile" class="flex flex-col gap-1 py-4">
+          {% for rotulo, href in menu_site %}{% ativo href as atual %}
+            <a href="{{ href }}" {% if atual %}aria-current="page"{% endif %} class="min-h-[44px] rounded-card px-4 py-3 text-base font-medium transition-colors {% if atual %}bg-morada-text/8 text-morada-text{% else %}text-morada-muted hover:bg-morada-text/5{% endif %}">{{ rotulo }}</a>
+          {% endfor %}
+          <a href="/eventos" class="{% botao 'primary' 'mt-3 w-full' %}">Ver eventos</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>

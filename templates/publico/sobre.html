@@ -1,0 +1,70 @@
+{% extends "base_publico.html" %}
+{% block titulo %}Sobre | {{ igreja.nome }}{% endblock %}
+{% block descricao %}História, missão, valores e liderança da Morada Igreja Batista.{% endblock %}
+{% block conteudo %}
+<div class="flex flex-col">
+  {% include "partes/hero_pagina.html" %}
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 flex flex-col gap-10">
+      <div class="flex max-w-3xl flex-col gap-4">
+        <h2 class="font-display text-2xl font-bold text-morada-text sm:text-3xl">Nossa história</h2>
+        {% if pagina.texto %}<p class="whitespace-pre-line text-base leading-relaxed text-morada-muted">{{ pagina.texto }}</p>{% endif %}
+      </div>
+      {% if marcos %}
+        <ol class="relative flex flex-col gap-10 border-l-2 border-morada-border pl-8 sm:pl-10">
+          {% for marco in marcos %}
+          <li class="relative">
+            <span aria-hidden="true" class="absolute -left-[2.55rem] top-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-morada-gold bg-morada-surface sm:-left-[3.05rem]"><span class="h-2 w-2 rounded-full bg-morada-gold"></span></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-morada-gold">{{ marco.ano }}</span>
+            <h3 class="mt-1 font-display text-lg font-bold text-morada-text sm:text-xl">{{ marco.titulo }}</h3>
+            {% if marco.descricao %}<p class="mt-2 max-w-2xl text-base leading-relaxed text-morada-muted">{{ marco.descricao }}</p>{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        {% include "partes/vazio.html" with titulo="Linha do tempo ainda não cadastrada" %}
+      {% endif %}
+    </div>
+  </section>
+  <section class="bg-morada-dark py-16 text-white sm:py-20">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 grid gap-10 sm:grid-cols-2">
+      <div class="flex flex-col gap-3">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-morada-brand">Missão</h2>
+        <p class="font-display text-2xl font-bold leading-snug sm:text-3xl">{{ igreja.missao }}</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-morada-brand">Visão</h2>
+        <p class="font-display text-2xl font-bold leading-snug sm:text-3xl">{{ igreja.visao }}</p>
+      </div>
+    </div>
+  </section>
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 flex flex-col gap-10">
+      <h2 class="font-display text-2xl font-bold text-morada-text sm:text-3xl">Nossos valores</h2>
+      <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {% for valor in igreja.valores %}
+        <li class="border-l-2 border-morada-brand pl-5">
+          <h3 class="font-display text-lg font-bold text-morada-text">{{ valor.titulo }}</h3>
+          <p class="mt-1.5 max-w-prose text-base leading-relaxed text-morada-muted">{{ valor.descricao }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  <section class="border-t border-morada-border bg-morada-surface py-14 sm:py-16">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 flex flex-col gap-10">
+      <div class="flex flex-col items-center gap-3 text-center">
+        <h2 class="font-display text-2xl font-bold text-morada-text sm:text-3xl">Liderança</h2>
+        <p class="max-w-xl text-base leading-relaxed text-morada-muted">Uma equipe dedicada a cuidar da nossa comunidade.</p>
+      </div>
+      {% if equipe %}
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {% for membro in equipe %}{% if membro.foto %}{% include "partes/membro_card.html" with foto=membro.foto.url %}{% else %}{% include "partes/membro_card.html" with foto="" %}{% endif %}{% endfor %}
+        </div>
+      {% else %}
+        {% include "partes/vazio.html" with titulo="Equipe ainda não cadastrada" %}
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

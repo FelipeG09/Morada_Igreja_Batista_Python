@@ -1,0 +1,8 @@
+{% load morada %}
+<a href="{{ href }}" {% if externo %}target="_blank" rel="noopener noreferrer"{% endif %} class="group flex items-start gap-4 rounded-card border border-morada-border bg-morada-surface p-5 transition-[border-color,box-shadow] duration-200 hover:border-morada-gold hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold">
+  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-morada-text/8 text-morada-text transition-colors group-hover:bg-morada-gold group-hover:text-white">{% icone nome_icone %}</span>
+  <span>
+    <span class="block text-xs font-semibold uppercase tracking-wide text-morada-muted">{{ rotulo }}</span>
+    <span class="mt-0.5 block text-base font-medium text-morada-text">{{ valor }}</span>
+  </span>
+</a>

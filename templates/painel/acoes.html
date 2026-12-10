@@ -1,0 +1,7 @@
+<div class="flex items-center gap-5">
+  <a href="?editar={{ registro.id }}#formulario-admin" aria-label="{% if editando %}Editando{% else %}Editar{% endif %} {{ nome }}" class="inline-flex min-h-[44px] items-center rounded-control px-2 text-sm font-medium underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold {% if editando %}text-morada-text no-underline{% else %}text-morada-gold hover:text-morada-gold-soft{% endif %}">{% if editando %}Editando{% else %}Editar{% endif %}</a>
+  <form method="post" action="/admin/{{ secao }}/{{ registro.id }}/excluir" data-confirmar="{{ pergunta }} Essa ação não pode ser desfeita.">
+    {% csrf_token %}
+    <button type="submit" aria-label="Excluir {{ nome }}" class="inline-flex min-h-[44px] items-center rounded-control px-2 text-sm font-medium underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-morada-gold text-morada-danger hover:text-morada-danger/80">Excluir</button>
+  </form>
+</div>

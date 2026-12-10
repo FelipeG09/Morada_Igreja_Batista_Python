@@ -1,0 +1,5 @@
+{% extends "preview/base.html" %}
+{% block previa %}
+{% include "partes/hero_pagina.html" %}
+<div class="bg-morada-surface p-5"><p class="whitespace-pre-line text-sm leading-relaxed text-morada-muted">{{ texto|default:"O texto aparecerá aqui assim que você digitar algo ao lado." }}</p></div>
+{% endblock %}

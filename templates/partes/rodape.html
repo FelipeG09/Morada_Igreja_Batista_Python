@@ -1,0 +1,40 @@
+{% load morada %}
+<footer class="border-t border-morada-dark-border bg-morada-dark text-morada-dark-text">
+  <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="flex flex-col gap-4 lg:col-span-1">
+      {% include "partes/logo.html" with tamanho=34 sem_texto=True %}
+      <span class="font-display text-lg font-bold uppercase tracking-wide text-white">{{ igreja.nome_curto }}</span>
+      <p class="max-w-xs text-sm leading-relaxed text-morada-dark-muted">{{ igreja.tagline }}</p>
+      <div class="flex gap-3 pt-1">
+        {% if igreja.social.instagram_url %}<a href="{{ igreja.social.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram da igreja" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-morada-dark-text transition-colors hover:border-morada-brand hover:text-morada-brand">{% icone "instagram" %}</a>{% endif %}
+        {% if igreja.social.youtube_url %}<a href="{{ igreja.social.youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube da igreja" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-morada-dark-text transition-colors hover:border-morada-brand hover:text-morada-brand">{% icone "youtube" %}</a>{% endif %}
+      </div>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white">Navegação</h3>
+      <ul class="flex flex-col gap-2.5 text-sm">
+        {% for rotulo, href in menu_site %}<li><a href="{{ href }}" class="text-morada-dark-muted transition-colors hover:text-morada-brand">{{ rotulo }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    {% if igreja.contato.telefone or igreja.contato.email %}
+    <div class="flex flex-col gap-3">
+      <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white">Contato</h3>
+      <ul class="flex flex-col gap-2.5 text-sm text-morada-dark-muted">
+        {% if igreja.contato.telefone %}<li><a {% if igreja.contato.whatsapp_url %}href="{{ igreja.contato.whatsapp_url }}" target="_blank" rel="noopener noreferrer"{% endif %} class="transition-colors hover:text-morada-brand">{{ igreja.contato.telefone }}</a></li>{% endif %}
+        {% if igreja.contato.email %}<li><a href="mailto:{{ igreja.contato.email }}" class="transition-colors hover:text-morada-brand">{{ igreja.contato.email }}</a></li>{% endif %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if igreja.endereco.logradouro %}
+    <div class="flex flex-col gap-3">
+      <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white">Endereço</h3>
+      <p class="text-sm leading-relaxed text-morada-dark-muted">{{ igreja.endereco.logradouro }}<br>{{ igreja.endereco.complemento }}<br>{{ igreja.endereco.cep }}</p>
+    </div>
+    {% endif %}
+  </div>
+  <div class="border-t border-white/10 py-5">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8 flex flex-col items-center justify-between gap-2 text-xs text-morada-dark-muted sm:flex-row">
+      <p>&copy; {{ ano_atual }} {{ igreja.nome }}. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>

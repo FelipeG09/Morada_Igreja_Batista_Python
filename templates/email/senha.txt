@@ -1,0 +1,9 @@
+{% autoescape off %}Olá,
+
+Recebemos um pedido para redefinir a senha do painel administrativo do site.
+Abra o link abaixo para criar uma nova senha:
+
+{{ protocol }}://{{ domain }}/admin/senha/nova/{{ uid }}/{{ token }}
+
+Se você não pediu isso, ignore este e-mail.
+{% endautoescape %}

@@ -1,0 +1,30 @@
+{% extends "painel/base.html" %}
+{% load morada %}
+{% block painel %}
+<div class="flex flex-col gap-8">
+  {% include "painel/titulo.html" with titulo="Conteúdo das páginas" subtitulo="Edite o banner da Início e o texto de introdução de Programação, Eventos, Contato e Sobre. A pré-visualização ao lado mostra exatamente como vai ficar no site." %}
+  {% for s in secoes %}
+  <div id="secao-{{ s.slug }}" class="scroll-mt-24 flex flex-col gap-4 rounded-card border border-morada-border bg-morada-surface p-5 shadow-sm lg:flex-row lg:items-start lg:gap-6">
+    <form id="form-{{ s.slug }}" method="post" action="/admin/conteudo" enctype="multipart/form-data" class="flex flex-col gap-4 lg:w-[380px] lg:shrink-0" data-enviando="Salvando...">
+      {% csrf_token %}
+      <input type="hidden" name="pagina" value="{{ s.slug }}">
+      <h2 class="font-display text-lg font-semibold text-morada-text">{{ s.titulo }}</h2>
+      {% if s.slug == "inicio" %}
+        {% if s.pagina.banner %}{% include "painel/campo_imagem.html" with rotulo="Banner" nome="banner" id="banner" url=s.pagina.banner.url dimensao="Widescreen, de preferência 1920×960px (proporção 2:1). A imagem aparece inteira em qualquer tela, sem cortes; no celular ela fica pequena, então evite textos muito finos ou miúdos na arte." %}
+        {% else %}{% include "painel/campo_imagem.html" with rotulo="Banner" nome="banner" id="banner" url="" dimensao="Widescreen, de preferência 1920×960px (proporção 2:1). A imagem aparece inteira em qualquer tela, sem cortes; no celular ela fica pequena, então evite textos muito finos ou miúdos na arte." %}{% endif %}
+      {% endif %}
+      <div class="flex flex-col gap-1">
+        <label for="{{ s.slug }}-texto" class="text-sm font-medium text-morada-text">{{ s.rotulo }}</label>
+        <textarea id="{{ s.slug }}-texto" name="texto" rows="4" class="{% area %}">{{ s.texto }}</textarea>
+      </div>
+      {% for e in s.erros %}{% include "partes/erro.html" with texto=e %}{% endfor %}
+      {% for m in messages %}{% if m.extra_tags == s.slug %}{% include "partes/sucesso.html" with texto=m.message %}{% endif %}{% endfor %}
+      <button type="submit" class="{% botao 'primary' 'self-start' %}">Salvar {{ s.titulo }}</button>
+    </form>
+    <div class="flex-1">
+      {% with formulario="form-"|add:s.slug %}{% include "painel/previa.html" with tipo=s.preview rota=s.rota formulario=formulario %}{% endwith %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

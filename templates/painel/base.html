@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static morada %}
+{% block titulo %}Painel administrativo | {{ igreja.nome }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block scripts %}<script src="{% static 'js/painel.js' %}" defer></script>{% endblock %}
+{% block corpo %}
+<div class="min-h-screen bg-morada-bg">
+  <a href="#conteudo-admin" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-morada-gold focus:px-4 focus:py-3 focus:text-base focus:font-semibold focus:text-morada-ink focus:outline-none focus:ring-2 focus:ring-morada-text">Pular para o conteúdo</a>
+  <header class="sticky top-0 z-30 flex min-h-[64px] items-center justify-between gap-3 border-b border-morada-border bg-morada-surface px-4 sm:px-6">
+    <div class="flex items-center gap-3">
+      <button type="button" class="flex h-11 w-11 items-center justify-center rounded-full text-morada-text hover:bg-morada-text/5 md:hidden" data-menu="menu-admin-mobile" aria-expanded="false" aria-controls="menu-admin-mobile" aria-label="Abrir menu">{% include "partes/hamburguer.html" %}</button>
+      <a href="/admin" class="flex items-center gap-3">
+        {% include "partes/logo.html" with tamanho=28 sem_texto=True %}
+        <span class="font-display text-base font-semibold text-morada-text">Painel <span class="hidden sm:inline">administrativo</span></span>
+      </a>
+    </div>
+    <div class="flex items-center gap-1 sm:gap-3">
+      <a href="/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-control px-2 text-sm font-medium text-morada-gold underline underline-offset-2 hover:text-morada-gold-soft sm:px-3">Ver site<span class="sr-only"> (abre em nova aba)</span></a>
+      <a href="/admin/senha/alterar" class="inline-flex min-h-[44px] items-center rounded-control px-2 text-sm font-medium text-morada-muted underline underline-offset-2 hover:text-morada-text sm:px-3">Senha</a>
+      <form method="post" action="/admin/sair">{% csrf_token %}<button type="submit" class="{% botao 'ghost' 'px-3 sm:px-6' %}">Sair</button></form>
+    </div>
+  </header>
+  <div id="menu-admin-mobile" inert class="grid overflow-hidden border-b border-morada-border bg-morada-surface transition-[grid-template-rows] duration-300 ease-out md:hidden grid-rows-[0fr]">
+    <div class="overflow-hidden">
+      <div class="px-4 py-4">{% include "painel/barra.html" %}</div>
+    </div>
+  </div>
+  <div class="mx-auto flex max-w-[1680px] gap-8 px-4 py-8 sm:px-6">
+    <aside class="hidden w-60 shrink-0 md:block"><div class="sticky top-24">{% include "painel/barra.html" %}</div></aside>
+    <main id="conteudo-admin" tabindex="-1" class="min-w-0 flex-1 scroll-mt-24 focus:outline-none">
+      {% block painel %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
