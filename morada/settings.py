@@ -85,11 +85,15 @@ TEMPLATES = [
     }
 ]
 
+# WAL nao funciona em disco de rede (PythonAnywhere, por exemplo): la use DJANGO_SQLITE_WAL=0.
+# O modo fica gravado no arquivo do banco, por isso desligar pede DELETE explicitamente.
+SQLITE_JOURNAL = "DELETE" if os.environ.get("DJANGO_SQLITE_WAL") == "0" else "WAL"
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": DADOS_DIR / "banco.sqlite3",
-        "OPTIONS": {"timeout": 20, "init_command": "PRAGMA journal_mode=WAL;"},
+        "OPTIONS": {"timeout": 20, "init_command": f"PRAGMA journal_mode={SQLITE_JOURNAL};"},
     }
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
